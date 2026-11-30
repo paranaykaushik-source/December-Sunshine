@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>December Sunshine 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a4636;--soft:#8c7461;--card:rgba(255,255,255,.66);--line:rgba(233,185,73,.4);--c1:#fff6d6;--c2:#ffe9a8;--c3:#fde4e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--c1);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;transition:background 1s,color 1s}
+#bg{position:fixed;inset:0;z-index:0}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:16px 16px 40px;text-align:center;display:flex;flex-direction:column}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{font-size:2.3rem;margin:.1em 0}h2{font-size:1.45rem;margin:0 0 .5em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--soft);padding-right:96px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 16px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.06);animation:rise .8s both}
+body[data-s="1"] .sec{border-radius:44px 12px 44px 12px}
+body[data-s="2"] .sec{border-radius:12px;border-style:dashed}
+body[data-s="3"] .sec{border-radius:30px;box-shadow:0 0 0 5px var(--line),0 8px 30px rgba(0,0,0,.06)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.25rem}
+.small{color:var(--soft);font-size:.92rem}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 2px}
+.cd b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd b.bump{animation:bump .5s}@keyframes bump{40%{transform:translateY(-4px) scale(1.12);color:#e0a526}}
+.cd span{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe08a,#f6a9bb);width:0}
+button{font:inherit;font-weight:600;color:#43342a;background:linear-gradient(135deg,#ffe08a,#f9c9d2);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;box-shadow:0 4px 14px rgba(233,185,73,.4);transition:transform .2s}
+button:active{transform:scale(.95)}
+#music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;z-index:6;padding:7px 12px;font-size:.8rem}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g button{border-radius:18px;padding:14px 8px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;min-height:96px}
+.g button:nth-child(odd){background:linear-gradient(160deg,var(--card),var(--c2))}.g button:nth-child(even){background:linear-gradient(160deg,var(--card),var(--c3))}
+.g em{font-size:1.7rem;display:block;font-style:normal}.g small{display:block;line-height:1.3}
+#msg{margin-top:12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-style:italic;min-height:1.6em}
+.a0{animation:rise .7s both}.a1{animation:zoom .7s both}.a2{animation:spin .8s both}
+@keyframes zoom{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes spin{from{opacity:0;transform:rotate(-6deg) translateY(10px)}to{opacity:1;transform:none}}
+.env{position:relative;width:260px;height:150px;margin:10px auto 0;background:#f6d9a8;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.env:after{content:"💌";position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;transition:opacity .3s}
+.flap{position:absolute;top:0;left:0;right:0;height:80px;background:#efc888;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}
+#ew.open .flap{transform:rotateX(180deg)}#ew.open .env:after{opacity:0}
+#paper{max-height:0;overflow:hidden;transition:max-height 1s .6s;margin-top:-10px}
+#ew.open #paper{max-height:440px;overflow-y:auto}
+#lc{position:relative;text-align:left;white-space:pre-line;font-family:Caveat,cursive;font-size:1.5rem;line-height:1.6;background:#fffdf5 repeating-linear-gradient(transparent 0 37px,rgba(150,180,220,.3) 38px);border-radius:6px;padding:20px 18px;color:#4a3a2c;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+#lc:before{content:"🌼";position:absolute;top:2px;right:6px;font-size:1.2rem}
+.cake{font-size:5rem;animation:sway 3s ease-in-out infinite;display:inline-block}@keyframes sway{50%{transform:rotate(5deg) scale(1.06)}}
+.big{font-size:2.6rem;line-height:1.1;margin:.2em 0;background:linear-gradient(90deg,#e0a526,#e8768f,#a07be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{font-size:2.4rem;display:inline-block;animation:sway 4s ease-in-out infinite}
+footer{color:var(--soft);font-size:.85rem;margin-top:22px;order:99}
+.fl{position:fixed;z-index:1;pointer-events:none;opacity:.85;top:-40px;animation:fall linear infinite}
+.fl.rise{top:auto;bottom:-40px;animation-name:up}.fl.drift{animation-name:fall,sw;animation-duration:26s,5s;animation-timing-function:linear,ease-in-out}
+.fl.twinkle{top:auto;animation:tw 3s ease-in-out infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}@keyframes up{to{transform:translateY(-115vh) rotate(-30deg)}}
+@keyframes sw{50%{margin-left:30px}}@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+.pop{position:fixed;z-index:7;pointer-events:none;animation:pp 1.6s ease-out forwards}@keyframes pp{to{transform:translate(var(--x),var(--y)) scale(1.3);opacity:0}}
+canvas{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fl,.hero,.cake{animation:none}}
+</style>
+</head>
+<body>
+<button id="music" aria-pressed="false">🎵 Off</button>
+<div id="bg"></div><canvas id="cv"></canvas>
+<main id="mn">
+  <div class="top"><span id="dt"></span><span class="clock" id="ck"></span></div>
+  <header style="order:-5"><div class="hero" id="hero">🌻</div><h1>December Sunshine</h1><div class="lead" id="gr"></div><div class="small" id="tn"></div></header>
+
+  <section class="sec" id="s_cd" style="order:-4">
+    <div class="lead">Someone special’s day is getting closer…</div>
+    <div class="cd"><div><b id="d">--</b><span>days</span></div><div><b id="h">--</b><span>hours</span></div><div><b id="m">--</b><span>mins</span></div><div><b id="s">--</b><span>secs</span></div></div>
+    <div class="bar"><i id="pg"></i></div>
+    <div class="small">Every little moment brings you closer to your special day. ☺️</div>
+  </section>
+
+  <section class="sec" id="s_wl" hidden style="order:-4">
+    <div class="cake">🎁</div>
+    <p class="lead" style="font-size:1.6rem">Hey Mabel, today is a little different… 🤭</p>
+    <button id="wbtn">Open Your Birthday Surprise 🎁</button>
+  </section>
+
+  <section class="sec" id="s_bd" hidden style="order:-4">
+    <svg width="130" height="130" viewBox="0 0 130 130" aria-label="Birthday cake"><rect x="20" y="70" width="90" height="40" rx="8" fill="#f9c9d2"/><rect x="30" y="45" width="70" height="30" rx="8" fill="#fff1b0"/><path d="M20 78q11 12 22 0t22 0 22 0 22 0" fill="#fff" opacity=".85"/><rect x="62" y="22" width="6" height="24" rx="3" fill="#e8768f"/><ellipse cx="65" cy="16" rx="6" ry="9" fill="#ffb627"><animate attributeName="ry" values="9;11;9" dur="1s" repeatCount="indefinite"/></ellipse><circle cx="40" cy="95" r="4" fill="#e0a526"/><circle cx="65" cy="95" r="4" fill="#a07be0"/><circle cx="90" cy="95" r="4" fill="#e0a526"/></svg>
+    <div class="big serif">HAPPY BIRTHDAY, MABEL! 🎂🤍</div>
+  </section>
+
+  <section class="sec" id="s_jr"><div class="lead" id="jt"></div></section>
+  <section class="sec" id="s_th"><h2>A Little Thought for Today 🌻</h2><p class="serif" id="thought" style="font-size:1.3rem;margin:0"></p></section>
+  <section class="sec" id="s_rm"><h2>A Little Reminder for You</h2><p class="lead" id="rem" style="margin:0;min-height:3em;transition:opacity .5s"></p></section>
+  <section class="sec" id="s_sp"><h2>A Little Surprise 🎁</h2><button id="sbtn">Open a Little Surprise ✨</button><div id="msg"></div></section>
+  <section class="sec" id="s_hp"><h2>Little Things Worth Smiling About 🌷</h2><div class="g" id="cards"></div></section>
+  <section class="sec" id="s_lt">
+    <div id="lk"><p class="lead" style="margin:0">There’s something special waiting for you… 💌</p></div>
+    <div id="lo" hidden><h2>A Letter for You 💌</h2><div id="ew"><div class="env"><div class="flap"></div></div><div id="paper"><div id="lc"></div></div></div><button id="lbtn" style="margin-top:12px">Open Your Letter 💌</button></div>
+  </section>
+  <footer>December Sunshine<br>Made with a little sunshine and lots of good thoughts 🌻</footer>
+</main>
+
+<script>
+(function(){
+/* ===== EASY EDIT ZONE ===== */
+var NAME="Mabel";
+// ✏️ Replace the text between the backticks with your own birthday letter. Line breaks are kept.
+var LETTER_TEXT=`Dear Mabel,
+
+Happy Birthday! 🌻
+
+Today is a day to celebrate you. Not for anything you have to do or prove, but simply because you’re here, and that’s something worth smiling about.
+
+I hope you feel just how special you are. I hope you’re proud of how far you’ve come, even for the small steps, and that you’re gentle with yourself on the days that feel slow.
+
+May this new year bring you quiet mornings, big laughs, good food, beautiful surprises and lots of little moments that make your heart feel light. May you always find something lovely to look forward to.
+
+Keep being yourself, keep enjoying the little things, and never forget that your happiness matters.
+
+Wishing you a truly beautiful birthday and an amazing year ahead. 🤍
+
+With a little sunshine and lots of good thoughts,
+🌻`;
+/* ========================== */
+var TZ='Asia/Bangkok',TARGET=Date.UTC(2026,11,30,17,0,0),START=Date.UTC(2026,10,30,2,48,14);
+var TH=[
+"Don’t forget to appreciate yourself for how far you’ve come. Even the smallest steps deserve to be celebrated.",
+"Life doesn’t have to be perfect to be beautiful. Sometimes the happiest moments are hidden in the simplest things.",
+"Give yourself permission to enjoy little things, take things at your own pace and appreciate the person you’re becoming.",
+"There’s always something beautiful waiting to be experienced. Sometimes you just need to slow down enough to notice it.",
+"Never underestimate the happiness that little moments can bring.",
+"A warm drink, a soft song, a good page in a book — small comforts count as real happiness.",
+"You don’t have to have it all figured out today. Today only asks you to be kind to yourself.",
+"Your feelings are allowed to take up space. So is your happiness.",
+"Some days are for doing a lot. Some days are for simply being. Both are okay.",
+"Notice one thing today that made you smile, then let it stay with you a little longer.",
+"You are allowed to grow slowly. Flowers never bloom in a rush.",
+"Be as gentle with yourself as you would be with someone you love.",
+"The way you see the world is lovely. Trust it a little more.",
+"Confidence can be quiet. It’s simply believing that you are enough as you are.",
+"Today is a fresh page. You get to decide what little joy goes on it.",
+"Rest isn’t laziness. It’s how good days find their way back to you.",
+"Look at the sky today, even for a moment. It’s a free reminder that the world is wide and kind.",
+"You’re doing better than you think. Quietly, steadily, beautifully.",
+"Happiness often arrives in ordinary clothes — a laugh with a friend, a sunny window, a favourite snack.",
+"It’s okay to change your mind, your plans and your pace. You’re still on your way.",
+"Celebrate the little wins. They’re the ones that add up to a happy life.",
+"Make room in your day for something that’s just for you.",
+"You don’t need to earn rest, joy or kindness. They’re already yours.",
+"Be proud of the courage it takes to simply keep going, softly.",
+"Your presence makes places feel warmer, even when you don’t notice.",
+"Let today be easy. Not everything has to be a big achievement.",
+"Treat yourself like someone worth taking care of — because you are.",
+"Good things take time, and so do you. There’s no deadline on becoming yourself.",
+"A kind thought to yourself in the morning can change the whole mood of the day.",
+"Joy doesn’t need a reason. Sometimes it’s enough that the day exists and you’re in it.",
+"The little things you love are part of what makes you, you. Keep them close.",
+"Mistakes are just part of learning to dance with life. Keep dancing.",
+"Allow yourself to look forward to something, even something small.",
+"You’re allowed to be a work in progress and a masterpiece at the same time.",
+"Breathe in slowly. Right now, in this moment, you’re okay.",
+"Surround yourself with what feels like sunshine — people, places and thoughts.",
+"The best version of you isn’t far away. She’s already here, growing a little each day.",
+"Spend a moment today being grateful for something you usually overlook.",
+"Choose softness. It takes more strength than you’d imagine.",
+"Not every day sparkles, but every day has a little something to be thankful for.",
+"You’ve got a beautiful story, and the best chapters are still being written."];
+var RM=["You deserve happiness in the little things too.","Don’t forget to appreciate yourself.","Take things at your own pace.","Make time for things that make you smile.","Be proud of yourself, even for the little progress.","You deserve peaceful and beautiful moments.","Don’t be too hard on yourself.","Allow yourself to enjoy the present.","Celebrate the little victories.","Your happiness matters too."];
+var SP=["Here’s your little reminder that you deserve all the happiness life has to offer.","May you always find something beautiful to look forward to.","Keep enjoying life in your own little way. Your happiness matters.","Don’t forget to give yourself credit for all the little things you do.","May your days be filled with unexpected smiles and beautiful little moments.","There’s so much more happiness waiting for you to experience.","You make the world a little brighter just by being you.","May your days be full of soft light and gentle laughter.","Wishing you a heart that stays warm, whatever the weather.","You’re doing wonderfully. Take a deep breath and smile.","May little joys keep finding you in the most unexpected places.","Your kindness is a beautiful thing. Never doubt it.","Here’s a tiny sunbeam, sent your way. ☀️","May you always feel at home in your own heart.","Good things are on their way to you. Let yourself believe it.","You deserve days that feel like a warm hug.","Keep your sparkle. It’s one of your best qualities. ✨","Wishing you peaceful mornings and happy evenings.","May you be as proud of yourself as the people who care about you are.","You’re allowed to enjoy this moment completely.","Here’s to every beautiful thing that’s still ahead of you.","Remember to smile today. It looks lovely on you. ☺️","May this month wrap you in small, sweet surprises.","Your happiness is worth protecting. Always.","Somewhere today, something small is about to make you smile.","You don’t have to be perfect to be loved and appreciated.","May you find a little magic in an ordinary moment today.","Take a moment to enjoy being exactly where you are.","The little things you do matter more than you know.","Here’s a flower for your day. 🌷 You deserve it."];
+var CARDS=[["🌅","A beautiful sunset","Golden skies that make the whole day feel complete."],["☀️","A peaceful morning","Quiet light, slow minutes and no rush at all."],["🎵","A favourite song","The one that makes you hum along without thinking."],["🍜","A delicious meal","Warm, tasty and enjoyed without hurrying."],["💬","A lovely conversation","The kind where time quietly disappears."],["😴","A good night’s sleep","Soft pillow, calm mind, a happy tomorrow."],["😄","A moment of laughter","The giggle that sneaks up and lights up the room."],["🧭","A new experience","Small adventures keep life feeling fresh."],["🏅","A small achievement","Little wins deserve a little celebration."],["🎈","Unexpected happiness","The surprise smile that arrives out of nowhere."]];
+var JR={0:"A new month, a new collection of beautiful moments is about to begin.",1:"A new month, a new collection of beautiful moments.",10:"Ten days of December already filled with little moments worth appreciating.",20:"Something special is getting closer. ☺️",25:"Hope your days are filled with warmth, happiness and little surprises.",30:"Tomorrow belongs to someone special.",31:"Today is YOUR day, Mabel! Happy Birthday! 🎂"};
+var GR=["Hello, Mabel — welcome ☀️","Good morning, sunshine","Hi Mabel, float a little today","Hello, golden day","Welcome back, Mabel 🌸","Good evening, starlight","Hey you, a soft day ahead","A warm hello, Mabel","Flutter in, Mabel!","Good morning, cozy one","Make a wish today, Mabel","Hello, dreamer","Hey, daisy day!","Take a calm breath, Mabel","Hello, golden hour","Cozy evening, Mabel","The petals say hi, Mabel","Hello, little star","A gentle afternoon, Mabel","Hello from the meadow","Look at that sky, Mabel","Welcome to paradise, Mabel","A moonlit hello, Mabel","A pink and pretty hello","Once upon a December…","A merry little hello, Mabel","Golden greetings, Mabel","Dream big today, Mabel","Sunset greetings, Mabel","A happy little hello, Mabel","Tonight is a little different… ✨","Hey Mabel 🤍"];
+// name|c1|c2|c3|dark|decor|motion
+var TM=["Hello, December Sunshine|#fff6d6|#ffe9a8|#fde4e8|0|🌻✨🌼|fall","A Little Garden of Happiness|#e9f7d8|#fff6c9|#ffe3ea|0|🌻🌷🌿🐝|rise","Dreamy Pastel Clouds|#dff0ff|#f0e6ff|#ffe9f1|0|☁️✨💭|drift","Golden Sunshine|#fff2b8|#ffdc7a|#fff8e6|0|☀️🌻✨|fall","A Peaceful Flower Garden|#fde4ec|#f2f8dc|#fff7dd|0|🌸🌼🌷|rise","A Magical Starry Night|#1f2447|#3b3470|#5b4a8c|1|⭐✨🌙|twinkle","Soft Pink and Cream|#fff0f2|#ffe1e8|#fff8ef|0|🌸💗✨|fall","A Beautiful Sunset|#ffd7a8|#ffb8b8|#d9b8f0|0|🌅✨🧡|drift","A Little World of Butterflies|#fff4d4|#e8f4ff|#f6e4ff|0|🦋🌼✨|drift","A Cozy Morning|#fff3dc|#ffe4c2|#fffaf0|0|☕🌼🍞|rise","A Sky Full of Wishes|#cfe6ff|#e9deff|#fff1d8|0|🎈✨⭐|rise","Lavender Dreams|#ece0ff|#f6e8ff|#dff0ff|0|💜🪻✨|fall","A Garden Full of Daisies|#f3fae0|#fffbe0|#e8f6ff|0|🌼🌿🐝|rise","A Little Ocean of Calm|#d6f0f7|#cfe3ff|#f2fbff|0|🌊🐚💧|rise","Golden Hour Happiness|#ffe6a0|#ffd0a0|#fff2d9|0|✨🌾🧡|drift","A Magical Winter Evening|#1e2f4f|#34507a|#6a7fa8|1|❄️✨⭐|fall","Floating Cherry Blossoms|#ffe8ee|#ffd4e0|#fff7f9|0|🌸🌸✨|drift","A World of Little Stars|#262a5a|#463f84|#8b6bb8|1|⭐🌟✨|twinkle","A Peaceful Rainy Afternoon|#dde8ee|#e8eef6|#f4f1ea|0|💧☔🌿|fall","A Beautiful Meadow|#e4f5d2|#f9f6cf|#d8f0f5|0|🌾🌼🦋|rise","A Sky Painted with Pastels|#ffd9e6|#d9e6ff|#fff4c9|0|🎨☁️✨|drift","A Little Sunshine Paradise|#fff0a8|#c9f0e0|#ffe0e0|0|🌴☀️🌺|rise","A Dreamy Moonlight Garden|#252d52|#3c4678|#5a6a9a|1|🌙🌸✨|twinkle","A World of Pink Flowers|#ffe0ea|#ffc9db|#fff0f5|0|🌷🌸💗|rise","A Christmas Fairytale|#e8f4ee|#ffe3e3|#fff6d8|0|🎄✨❄️|fall","A Little Christmas Wonderland|#1d5c3b|#9b1f30|#3f9e63|1|🎄🎅🎁🔔⛄🦌❄️⭐|fall","A Golden Flower Garden|#fff0b0|#ffe3b8|#f3f8d8|0|🌻🌼✨|rise","A Sky Full of Dreams|#d7e4ff|#eadcff|#ffe7f0|0|💭☁️⭐|drift","A Beautiful Sunset Paradise|#ffcf9e|#ffb0c0|#c9b0f0|0|🌺🌅✨|drift","A Garden of Happiness|#eaf8d8|#fff6c9|#ffe4ec|0|🌻🌷🦋|rise","The Eve of Something Special|#2c2750|#6b4a8a|#e9a8b8|1|✨🎀⭐|twinkle","Mabel’s Birthday Celebration|#fff1b0|#ffd1dc|#e8dcff|0|🎂🎉🌻✨🤍|fall"];
+var ORD=[["jr","th","rm","sp","hp","lt"],["th","sp","jr","hp","rm","lt"],["rm","th","hp","jr","sp","lt"],["hp","jr","sp","th","rm","lt"]];
+
+function $(i){return document.getElementById(i)}function pad(n){return n<10?'0'+n:''+n}
+function bkk(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){o[x.type]=+x.value});return o}
+function dayNo(){var t=bkk();if(t.year<2026||(t.year===2026&&t.month<12))return 0;if(t.year>2026)return 31;return t.day}
+var cur=-1,revealed=false,bd=false;
+
+function theme(d){
+  var T=TM[d].split('|'),dark=T[4]==='1',r=document.documentElement.style;
+  r.setProperty('--c1',T[1]);r.setProperty('--c2',T[2]);r.setProperty('--c3',T[3]);
+  r.setProperty('--ink',dark?'#fdf3e0':'#5a4636');r.setProperty('--soft',dark?'#d9c9e8':'#8c7461');
+  r.setProperty('--card',dark?'rgba(255,255,255,.12)':'rgba(255,255,255,.66)');r.setProperty('--line',dark?'rgba(255,255,255,.25)':'rgba(233,185,73,.4)');
+  var a=(d*47)%360,x=(d*29)%100,y=(d*53)%100;
+  $('bg').style.background='radial-gradient(circle at '+x+'% '+y+'%,'+T[3]+',transparent 55%),linear-gradient('+a+'deg,'+T[1]+','+T[2]+')';
+  document.body.dataset.s=d%4;
+  var E=Array.from(T[5]);$('hero').textContent=E[0];$('gr').textContent=GR[d];$('tn').textContent=T[0];
+  document.querySelectorAll('.fl').forEach(function(e){e.remove()});
+  for(var k=0;k<(T[6]==='twinkle'?22:15);k++){var f=document.createElement('div');f.className='fl '+T[6];f.textContent=E[k%E.length];
+    f.style.left=Math.random()*96+'vw';f.style.fontSize=(13+Math.random()*17)+'px';
+    if(T[6]==='twinkle'){f.style.top=Math.random()*95+'vh';f.style.animationDelay=(-Math.random()*3)+'s'}
+    else{f.style.animationDuration=(T[6]==='drift'?(22+Math.random()*10)+'s,5s':(13+Math.random()*13)+'s');f.style.animationDelay=(-Math.random()*20)+'s'}
+    document.body.appendChild(f)}
+  var o=ORD[d%4];o.forEach(function(id,i){$('s_'+id).style.order=i});
+  $('s_th').firstChild; $('thought').textContent=TH[d%TH.length];
+  $('rem').textContent=RM[d%RM.length];
+  var key=0;for(var k in JR){if(+k<=d&&+k>key)key=+k}$('jt').textContent=JR[key]||JR[0];
+  $('cards').className='g';
+}
+function layout(){
+  $('s_cd').hidden=bd;$('s_wl').hidden=!(bd&&!revealed);$('s_bd').hidden=!(bd&&revealed);
+  ['jr','th','rm','sp','hp','lt'].forEach(function(id){$('s_'+id).hidden=bd&&!revealed});
+  $('lk').hidden=bd;$('lo').hidden=!bd;
+  if(bd)$('s_lt').style.order=-3;
+}
+$('cards').innerHTML=CARDS.map(function(c,i){return '<button data-i="'+i+'"><em>'+c[0]+'</em><b>'+c[1]+'</b><small></small></button>'}).join('');
+$('cards').onclick=function(e){var b=e.target.closest('button');if(!b)return;var s=b.querySelector('small');s.textContent=s.textContent?'':CARDS[b.dataset.i][2];pop(b,3)};
+$('lc').textContent=LETTER_TEXT;
+$('wbtn').onclick=function(){revealed=true;layout();confetti(true);window.scrollTo(0,0)};
+$('lbtn').onclick=function(){$('ew').classList.add('open');this.hidden=true;confetti(false)};
+
+var last=-1;
+$('sbtn').onclick=function(){var i;do{i=Math.floor(Math.random()*SP.length)}while(i===last);last=i;
+  var m=$('msg');m.className='';void m.offsetWidth;m.className='a'+Math.floor(Math.random()*3);m.textContent=SP[i];this.textContent='Another one ✨';pop(this,10)};
+function pop(el,n){var r=el.getBoundingClientRect(),E=Array.from(TM[cur<0?0:cur].split('|')[5]).concat(['✨','🤍']);
+  for(var i=0;i<n;i++){var p=document.createElement('div');p.className='pop';p.textContent=E[Math.floor(Math.random()*E.length)];
+    p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--x',(Math.random()*240-120)+'px');p.style.setProperty('--y',(-40-Math.random()*160)+'px');
+    document.body.appendChild(p);setTimeout(function(q){q.remove()}.bind(null,p),1700)}}
+
+var cv=$('cv'),cx=cv.getContext('2d'),P=[],run=false,COL=['#f9c74f','#f6c9d0','#ffe08a','#f4a6b4','#c9b5f0','#e9b949'];
+function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
+function confetti(big){for(var i=0;i<(big?180:70);i++)P.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.4,vx:Math.random()*2-1,vy:2+Math.random()*3,r:3+Math.random()*4,c:COL[i%6],a:Math.random()*6});if(run)return;run=true;
+  (function f(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.a+=.1;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.y<cv.height+20});
+  if(P.length)requestAnimationFrame(f);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}})()}
+
+var ac,mt=null,on=false,N=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23],ni=0;
+function note(){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=N[ni++%N.length];g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.05,ac.currentTime+.1);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.7);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.8)}
+$('music').onclick=function(){try{on=!on;if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();note();mt=setInterval(note,900)}else clearInterval(mt)}catch(e){on=false}
+  this.textContent=on?'🎵 On':'🎵 Off';this.setAttribute('aria-pressed',on)};
+
+var prev={};function set(id,v){var e=$(id);if(prev[id]!==v){e.textContent=v;prev[id]=v;if(id!=='d'){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}
+var dtf=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short',year:'numeric'}),ctf=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function tick(){
+  var n=new Date(),left=TARGET-n.getTime();
+  $('dt').textContent=dtf.format(n)+' · Thailand';$('ck').textContent=ctf.format(n);
+  var nb=left<=0;
+  if(nb!==bd||cur<0){bd=nb;layout()}
+  if(!bd){var s=Math.floor(left/1000);set('d',''+Math.floor(s/86400));set('h',pad(Math.floor(s%86400/3600)));set('m',pad(Math.floor(s%3600/60)));set('s',pad(s%60));
+    $('pg').style.width=Math.min(100,Math.max(0,(n.getTime()-START)/(TARGET-START)*100))+'%'}
+  var d=bd?31:dayNo();if(d!==cur){var first=cur<0;cur=d;theme(d);if(bd&&!first)confetti(true)}
+}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
